@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ксения Залуцкая - Доказательная медицина без эзотерики</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f3ff 0%, #faf5ff 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Главная секция */
+        .hero {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%);
+            color: white;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-image-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-text {
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Образование */
+        .education {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .education h2 {
+            text-align: center;
+            color: #8b5cf6;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+        }
+
+        .diplomas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .diploma-card {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .diploma-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .diploma-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 2px solid #e9d5ff;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .diploma-card img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Условия и цены */
+        .pricing {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+            padding: 60px 20px;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            color: #7c3aed;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+        }
+
+        .pricing-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.1);
+        }
+
+        .pricing-content h3 {
+            color: #8b5cf6;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .pricing-content ol, .pricing-content ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-content li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .price-highlight {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #8b5cf6;
+        }
+
+        /* Контакты */
+        .contacts {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contacts h2 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+        }
+
+        .contact-methods {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.02);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin: 10px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .education h2, .pricing h2, .contacts h2 {
+                font-size: 1.7em;
+            }
+
+            .pricing-content {
+                padding: 25px;
+            }
+
+            .diplomas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text {
+                padding: 30px 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.5em;
+            }
+
+            .pricing-content h3 {
+                font-size: 1.2em;
+            }
+        }
+
+        /* Инструкция */
+        .instruction {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+            color: #856404;
+        }
+
+        .instruction strong {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="instruction">
+        <strong>📸 Инструкция по добавлению изображений:</strong>
+        <p>После загрузки сайта на хостинг, создайте папку "images" и загрузите туда:<br>
+        <b>cover.jpg</b> (обложка) и дипломы с названиями <b>diploma1.jpg</b>, <b>diploma2.jpg</b> и так далее.<br>
+        Затем удалите этот блок из HTML-файла.</p>
+    </div>
+
+    <!-- Главная секция -->
+    <section class="hero">
+        <div class="cover-image-container">
+            <img src="images/cover.jpg" alt="Ксения Залуцкая" class="cover-image">
+        </div>
+        <div class="hero-text">
+            <h1>Ксения Залуцкая</h1>
+            <p style="font-size: 1.4em; margin-bottom: 20px;">Доказательная медицина без эзотерики</p>
+            <p>Добрый день, меня зовут Ксения Залуцкая - я психиатр-нарколог, психотерапевт и детский психиатр, постараюсь помочь решить вашу проблему.</p>
+        </div>
+    </section>
+
+    <!-- Образование -->
+    <section class="education">
+        <div class="container">
+            <h2>Образование</h2>
+            <div class="diplomas">
+                <div class="diploma-card">
+                    <img src="images/diploma1.jpg" alt="Диплом 1">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma2.jpg" alt="Диплом 2">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma3.jpg" alt="Диплом 3">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma4.jpg" alt="Диплом 4">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma5.jpg" alt="Диплом 5">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma6.jpg" alt="Диплом 6">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma7.jpg" alt="Диплом 7">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma8.jpg" alt="Диплом 8">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma9.jpg" alt="Диплом 9">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma10.jpg" alt="Диплом 10">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma11.jpg" alt="Диплом 11">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma12.jpg" alt="Диплом 12">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma13.jpg" alt="Диплом 13">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma14.jpg" alt="Диплом 14">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma15.jpg" alt="Диплом 15">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma16.jpg" alt="Диплом 16">
+                </div>
+                <div class="diploma-card">
+                    <img src="images/diploma17.jpg" alt="Диплом 17">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Условия и цены -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Условия терапии и Цены</h2>
+            <div class="pricing-content">
+                <h3>Условия терапии:</h3>
+                <ol>
+                    <li>Регулярность консультаций составляет один раз в неделю, продолжительность каждой сессии — 60 минут.</li>
+                    <li>Консультации проводятся либо очно в кабинете терапевта, либо на дому клиента по предварительному согласованию сторон.</li>
+                    <li>Возможен перенос консультации по уважительным причинам (заболевания или заболевания родственников). Об отмене или переносе встречи клиент обязан известить врача минимум за 24 часа. Если сообщение об отмене получено позднее указанного срока («день в день»), такая встреча подлежит оплате в полном объёме.</li>
+                    <li>
+                        <strong>Оплата производится следующим образом:</strong>
+                        <div class="price-highlight">
+                            <ul style="list-style: none; margin-left: 0;">
+                                <li>💜 Очная консультация (60 минут) — <strong>2500 рублей</strong></li>
+                                <li>💻 Онлайн консультация — <strong>3000 рублей</strong></li>
+                                <li>🏠 Выезд на дом — <strong>4000 рублей</strong></li>
+                                <li>📋 Повторная консультация психиатра (30 минут) для выписки рецептов, коррекции дозировки препаратов — <strong>1500 рублей</strong></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>Все указанные суммы фиксированы на период 1 календарного года.</li>
+                    <li>Назначение и коррекция медикаментозного лечения осуществляется исключительно после личной консультации, осмотра пациента и тщательной оценки текущего состояния здоровья.</li>
+                    <li>Между сеансами врач оказывает экстренную поддержку клиенту лишь в двух ситуациях:
+                        <ul>
+                            <li>возникновение суицидальных мыслей и намерений,</li>
+                            <li>необходимость срочного изменения дозы принимаемых лекарственных препаратов.</li>
+                        </ul>
+                    </li>
+                    <li>За пределами указанных случаев предоставление рекомендаций или назначение лекарств возможно только на очных консультациях.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <h3>📱 Telegram</h3>
+                    <a href="https://t.me/KSUSHA1985Z" target="_blank">@KSUSHA1985Z</a>
+                </div>
+                <div class="contact-item">
+                    <h3>💬 WhatsApp</h3>
+                    <a href="https://wa.me/79147107228" target="_blank">+7 914 710-72-28</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Max</h3>
+                    <a href="tel:+79147107228">+7 914 710-72-28</a>
+                </div>
+                
+                <div class="social-links">
+                    <h3 style="margin-bottom: 20px;">Полезные социальные сети:</h3>
+                    <a href="https://t.me/kseniya_zalutskay" target="_blank">📢 Telegram канал</a>
+                    <a href="https://vk.com/zalutskaya_psy" target="_blank">🔵 ВКонтакте</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
